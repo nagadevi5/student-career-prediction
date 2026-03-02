@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Career Prediction</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f6f9;
+            text-align: center;
+        }
+        .container {
+            width: 400px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            margin-top: 50px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+        input, select {
+            width: 90%;
+            padding: 8px;
+            margin: 5px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px;
+            border: none;
+            width: 95%;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        h2 {
+            color: #333;
+        }
+        .result {
+            margin-top: 15px;
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Student Career Prediction</h2>
+
+    <form action="/predict" method="post">
+        <input type="number" name="math" placeholder="Math Marks" required>
+        <input type="number" name="programming" placeholder="Programming Skill (1-10)" required>
+        <input type="number" name="communication" placeholder="Communication Skill (1-10)" required>
+
+        <select name="interest">
+            <option value="Tech">Tech</option>
+            <option value="Business">Business</option>
+            <option value="Creative">Creative</option>
+        </select>
+
+        <button type="submit">Predict Career</button>
+    </form>
+
+    {% if result %}
+    <h3>Recommended Career: {{ result }}</h3>
+    <h3>Skill Analysis:</h3>
+    <img src="{{ url_for('static', filename='chart.png') }}" width="350">
+{% endif %}
+</div>
+
+</body>
+</html>
